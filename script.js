@@ -4,7 +4,7 @@ let cajaMensaje = document.getElementById("cajaMensaje")
 let listaTareas = document.getElementById("listaTareas")
 let conteo = document.getElementById("conteo")
  
-// guardo los textos de las tareas para revisar duplicados
+// guardo los textos de las tareas (duplicados)
 let tareasGuardadas = []
  
 function mostrarError(texto) {
@@ -26,7 +26,7 @@ function mostrarError(texto) {
 function crear_tarea() {
     if (input.value != "") {
  
-        // reviso si ya existe esa tarea (sin importar mayusculas)
+        // revission si ya existe esa tarea
         let textoNuevo = input.value.toLowerCase()
         let yaExiste = false
  
@@ -42,10 +42,10 @@ function crear_tarea() {
             return
         }
  
-        // guardo el texto en el arreglo de control
+        // guardo el las tareas
         tareasGuardadas.push(textoNuevo)
  
-        // creo los elementos
+        // crear los elementos
         let tarjeta = document.createElement("li")
         let descripcion = document.createElement("span")
         let badge = document.createElement("span")
@@ -68,14 +68,14 @@ function crear_tarea() {
         badge.style.color = "rgba(255,255,255,0.7)"
         badge.style.marginLeft = "10px"
  
-        // fila superior con descripcion y badge
+        // fila superior (descripcion)
         let filaSuperior = document.createElement("div")
         filaSuperior.style.display = "flex"
         filaSuperior.style.alignItems = "center"
         filaSuperior.style.marginBottom = "10px"
         filaSuperior.append(descripcion, badge)
  
-        // boton "si la hice"
+        // si la hize
         btnSi.textContent = "Si la hice"
         btnSi.style.flex = "1"
         btnSi.style.background = "rgba(15, 110, 86, 0.6)"
@@ -86,7 +86,7 @@ function crear_tarea() {
         btnSi.style.padding = "8px 0"
         btnSi.style.cursor = "pointer"
  
-        // boton "no la hice"
+        // si no la hize
         btnNo.textContent = "No la hice"
         btnNo.style.flex = "1"
         btnNo.style.background = "rgba(152, 60, 29, 0.6)"
@@ -97,19 +97,19 @@ function crear_tarea() {
         btnNo.style.padding = "8px 0"
         btnNo.style.cursor = "pointer"
  
-        // fila de botones
+        // fila botones
         filaBotones.style.display = "flex"
         filaBotones.style.gap = "8px"
         filaBotones.append(btnSi, btnNo)
  
-        // la tarjeta contenedor
+        // contenedor de tarjeta
         tarjeta.style.background = "rgba(255, 255, 255, 0.11)"
         tarjeta.style.border = "1px solid rgba(255, 255, 255, 0.18)"
         tarjeta.style.borderRadius = "8px"
         tarjeta.style.padding = "12px 14px"
         tarjeta.style.listStyle = "none"
  
-        // cuando hace clic en "si la hice"
+        // clik si la hace
         btnSi.addEventListener("click", () => {
             tarjeta.style.background = "rgba(15, 110, 86, 0.35)"
             tarjeta.style.borderColor = "rgba(93, 202, 165, 0.4)"
@@ -122,7 +122,7 @@ function crear_tarea() {
             actualizarConteo()
         })
  
-        // cuando hace clic en "no la hice"
+        // clik si no la hace
         btnNo.addEventListener("click", () => {
             tarjeta.style.background = "rgba(152, 60, 29, 0.35)"
             tarjeta.style.borderColor = "rgba(240, 153, 123, 0.4)"
