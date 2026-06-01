@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de tareas - Everest</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+ 
+  <div class="fondo-everest">
+    <div class="capa-oscura"></div>
+ 
+    <div class="contenido">
+ 
+      <p class="titulo-app">Lista de tareas</p>
+      <p class="subtitulo-app">Cada tarea es una cumbre. Marca si la lograste o no.</p>
+ 
+      <div class="zona-input">
+        <input class="input-tarea" type="text" id="inputTarea" placeholder="Escribe tu proxima meta..." />
+        <button class="btn-agregar" id="btn">+ Agregar</button>
+      </div>
+ 
+      <div id="cajaMensaje" style="display:none"></div>
+ 
+      <ul class="lista-tareas" id="listaTareas"></ul>
+ 
+      <p class="conteo" id="conteo"></p>
+ 
+    </div>
+  </div>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
